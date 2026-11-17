@@ -85,7 +85,25 @@ In a scratch copy on a1 in /tmp/mp-cmp outside ~/cloud the replacement was switc
 | 40   |                 | 291 ms  |
 | 60   |                 | 291 ms  |
 
-## Not done here
+## Release 0.8.3.7 and the three Macs
 
-Auto-Type was not tried in Chrome on a3 because the owner was using the Mac and dictating at the time. The 0.8.3.6
-running on a3 keeps its timers until it quits.
+b0b7bcfd went to the fork from a3, and `scripts/release.sh 0.8.3.7` published it from a1 under gui-run as build 27220
+https://github.com/stepankandrushin/MacPass/releases/tag/0.8.3.7
+The first run stopped at `gh auth status` because gh is in /opt/homebrew/bin which was missing from the PATH of the
+SSH session. With it the build, signing and both notarizations went through. The DMG on a1 and on GitHub has the
+SHA-256 bc6110e043336f0a90cd4fc956e210f5bd15af455aa48a76b321608c0fa9e5df and Gatekeeper takes it as Notarized
+Developer ID. The appcast listed 0.8.3.7 a few minutes after.
+
+Each install quit MacPass with NSRunningApplication terminate while its window was not edited, and moved the old app
+to the Trash as MacPass with its version in the name. ditto copied the new one in place and `open -g` started it.
+
+- a1 had run 0.8.3.5 for three and a half days with pass.kdbx open and already held 14524 NSTimer and 21582
+  KPKTimeInfo
+- a3 was caught in the hang itself. A save of another Mac arrived at 23:14:38 and the merge kept the main thread
+  busy until about 23:26:33 so for 12 minutes MacPass answered neither clicks nor Accessibility. Autosave wrote the
+  merge at 23:27:03 and 0.8.3.6 was replaced right after with the DMG from GitHub. pass.kdbx came back unlocked, and
+  TCC answered the Accessibility check of the new app with auth_value 2
+- pro had run 0.8.3.5 for twelve days with only merge-test.kdbx open and was idle. It got the DMG from GitHub too
+
+Auto-Type was not tried in Chrome on a3 because the owner was using the Mac. At 23:29 the owner was logged in to
+bitrix in Chrome, and the new MacPass had checked its Accessibility at 23:28:58 which may have been the hotkey.
