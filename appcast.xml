@@ -4,14 +4,14 @@
     <title>MacPass (stepankandrushin/MacPass)</title>
     <link>https://github.com/stepankandrushin/MacPass</link>
     <item>
-      <title>MacPass 0.8.3.7</title>
-      <pubDate>Tue, 17 Nov 2026 16:26:16 +0000</pubDate>
-      <sparkle:version>27220</sparkle:version>
-      <sparkle:shortVersionString>0.8.3.7</sparkle:shortVersionString>
+      <title>MacPass 0.8.3.8</title>
+      <pubDate>Fri, 04 Dec 2026 03:13:06 +0000</pubDate>
+      <sparkle:version>27280</sparkle:version>
+      <sparkle:shortVersionString>0.8.3.8</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
       <sparkle:fullReleaseNotesLink>https://github.com/stepankandrushin/MacPass/releases</sparkle:fullReleaseNotesLink>
-      <description><![CDATA[<p>Changes since 0.8.3.6:</p><ul><li>History: release 0.8.3.6, search ignores spaces around the text</li><li>Ignore .pi/, the pi agent's input history</li><li>Let copied entries go: KeePassKit's expiration timers kept them and made merges hang MacPass</li></ul>]]></description>
-      <enclosure url="https://github.com/stepankandrushin/MacPass/releases/download/0.8.3.7/MacPass-0.8.3.7.dmg" type="application/octet-stream" sparkle:edSignature="sTD7daLo8zUDh3wEUmHmCXZph7xmkVCt323ICAmU1pS47Dfh7erfWkevZnAnylcSEfEb3uCNobMmy+ivhpOxCw==" length="6443388"/>
+      <description><![CDATA[<p>Changes since 0.8.3.7:</p><ul><li>History: release 0.8.3.7 on all three Macs and a3 caught in a 12-minute merge</li><li>History: 0.8.3.7 holds 25 and 30 timers on a1 and a3, but pass.kdbx has not been merged since the install</li><li>History: 0.8.3.7 leaves no time info behind after five saves on a3, but no running MacPass has merged another Mac's save yet</li><li>History: Auto-Type on the Unitree login typed an entry titled "ti" from the old KP24.05.2021.kdb</li><li>History: 0.8.3.7 timers stay down on a3 after ten days, still no live merge, and the closed KP24.05.2021.kdb stays in memory</li><li>Free a closed document: the password input's completion block held its window controller</li></ul>]]></description>
+      <enclosure url="https://github.com/stepankandrushin/MacPass/releases/download/0.8.3.8/MacPass-0.8.3.8.dmg" type="application/octet-stream" sparkle:edSignature="zSib91IfoL/FFVE/n4UNzNJxgfrAuQIjoLf7U/UWOg/lKY7WWwzAxk104dfY5DHRA0XJKcI3b96ZJh9lcgMGBg==" length="6445228"/>
     </item>
   </channel>
 </rss>
