@@ -157,6 +157,14 @@ NSString *const MPPluginHostPluginBundleIdentifiyerKey = @"MPPluginHostPluginBun
   [NSNotificationCenter.defaultCenter removeObserver:self
                                                 name:MPPluginRepositoryDidUpdateAvailablePluginsNotification
                                               object:MPPluginRepository.defaultRepository];
+  /*
+   A test run loads no plugins. Checking a plugin's signature waits for codesign in a nested run loop, and the test
+   suite would start in it, inside this block on the main queue: nothing sent to the main queue would run until the
+   suite ends, and documents that AppKit refers to from there would never be freed.
+   */
+  if(NSApplication.sharedApplication.isRunningTests) {
+    return;
+  }
   /* load plugins on the main thread! */
   dispatch_async(dispatch_get_main_queue(), ^{
     [self _loadPlugins];

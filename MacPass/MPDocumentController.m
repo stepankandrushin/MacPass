@@ -93,6 +93,21 @@
   [super addDocument:document];
 }
 
+/* A test run leaves the recent documents alone: the test host has MacPass's bundle ID, and a launch reopens the first of them. */
+- (void)noteNewRecentDocument:(NSDocument *)document {
+  if(NSApp.isRunningTests) {
+    return;
+  }
+  [super noteNewRecentDocument:document];
+}
+
+- (void)noteNewRecentDocumentURL:(NSURL *)url {
+  if(NSApp.isRunningTests) {
+    return;
+  }
+  [super noteNewRecentDocumentURL:url];
+}
+
 - (void)removeDocument:(NSDocument *)document {
   MPAppDelegate *appDelegate = (MPAppDelegate *)NSApp.delegate;
   if(appDelegate.isTerminating) {
