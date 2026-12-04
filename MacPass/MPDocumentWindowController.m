@@ -357,11 +357,13 @@ typedef void (^MPPasswordChangedBlock)(BOOL didChangePassword);
     self.passwordInputController = [[MPPasswordInputController alloc] init];
   }
   self.contentViewController = self.passwordInputController;
+  /* the password input keeps this block: holding self strongly would keep this controller, its window and an unlocked document after the close */
+  MPDocumentWindowController * __weak welf = self;
   [self.passwordInputController requestPasswordWithMessage:message cancelLabel:nil completionHandler:^BOOL(KPKCompositeKey* compositeKey, NSURL* keyURL, BOOL didCancel, NSError *__autoreleasing *error) {
     if(didCancel) {
       return NO;
     }
-    return [((MPDocument *)self.document) unlockWithPassword:compositeKey keyFileURL:keyURL error:error ];
+    return [((MPDocument *)welf.document) unlockWithPassword:compositeKey keyFileURL:keyURL error:error ];
   }];
 }
 
