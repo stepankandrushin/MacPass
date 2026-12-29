@@ -184,7 +184,7 @@ else
   SINCE="$(git merge-base HEAD "${UPSTREAM}")"
   SINCE_NAME="upstream MacPass at ${SINCE:0:8}"
 fi
-CHANGES="$(git log --no-merges --reverse --format=%s "${SINCE}..HEAD")"
+CHANGES="$(git log --no-merges --reverse --invert-grep --grep='^History:' --format=%s "${SINCE}..HEAD")"
 SIGNER="${SIGNING_IDENTITY#Developer ID Application: }"
 {
   echo "Changes since ${SINCE_NAME}:"
